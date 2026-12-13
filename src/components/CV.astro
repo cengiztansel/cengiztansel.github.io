@@ -1,0 +1,304 @@
+---
+const pdf = "/documents/Cengiz-Tansel-Ertokatli-CV.pdf";
+
+const summary = [
+  "Software Engineer specialized in cloud-native applications, microservices architecture, and AI-powered solutions. Experienced in designing and developing Java/Spring Boot and Python/FastAPI services, building Retrieval-Augmented Generation (RAG) systems, LLM-integrated applications, and distributed platforms deployed on Kubernetes. Industry experience spans telecommunications, defense, manufacturing, supply chain, and independent software projects.",
+  "Combines hands-on software engineering expertise with a strong background in supply chain planning, inventory optimization, and business operations, bringing both technical and domain knowledge to enterprise, logistics, ERP, and e-commerce solutions.",
+];
+
+const skills = [
+  ["Languages", "Java, TypeScript, JavaScript, Python, C, SQL, PHP"],
+  ["Backend", "Spring Boot, Spring Cloud (Gateway, Eureka), Spring Security, Spring Data JPA/Hibernate, REST/OpenAPI, JAX-RS/JAX-WS, JMS, Node.js, JWT, LDAP"],
+  ["Frontend", "React, TypeScript, Vite, Ant Design, Tailwind CSS, HTML/CSS"],
+  ["AI & Intelligent Sys.", "FastAPI, Retrieval-Augmented Generation (RAG), LLM Integration, Tool Calling, Embeddings, Vector Search, LangChain, LangGraph, pgvector, Prompt Engineering, Evaluation Frameworks, Document Intelligence"],
+  ["Cloud & DevOps", "Docker, Kubernetes, GitHub Actions (CI/CD), Nginx, Linux, Maven, Prometheus, Grafana, Spring Boot, Actuator, Micrometer"],
+  ["Messaging & Data", "RabbitMQ, Kafka, WebSocket, PostgreSQL, MySQL, MongoDB, Redis, pgvector"],
+  ["Architecture", "Microservices, API gateway, service discovery, state-machine workflow engines, SNMP, ICMP, SSH, FTP/SFTP"],
+  ["Testing & Tools", "JUnit 5, Mockito, end-to-end smoke tests, Git, IntelliJ IDEA, VS Code"],
+];
+
+// kind: "job" (title + date, org, tech) | "project" (project title + date, org + link, repo link, tech)
+const experience = [
+  {
+    title: "Software Specialist", date: "Jan 2025 – Jun 2025",
+    org: "Beyes Bilgi Teknolojileri A.Ş. (contractor for Türk Telekom AŞ), Ankara",
+    tech: "TypeScript, Node.js, React, Ant Des76487ign, PostgreSQL, Docker, Kubernetes, LDAP, SNMP, ICMP, SSH, FTP/SFTP",
+    bullets: [
+      "Contributed to Türk Telekom TTiMot, a workflow-driven test orchestration platform used to automate validation and reporting processes for GPON broadband infrastructure devices, including OLT, ONT, and HGW equipment.",
+      "Developed backend services and device integration modules using Node.js and TypeScript to support automated test execution, result collection, and operational reporting.",
+      "Implemented network device reporter modules utilizing ICMP, SNMP, and SSH protocols for end-to-end validation of modem, gateway, and PON-port configurations.",
+      "Designed and implemented a state-machine-based workflow engine enabling deterministic execution of workflow → task → step → reporter sequences with full event traceability.",
+      "Developed RESTful APIs consumed by a React/Ant Design frontend within a monorepo architecture based on npm workspaces.",
+      "Integrated enterprise authentication and file-transfer capabilities through LDAP, FTP, and SFTP services to support secure operational workflows.",
+      "Containerized frontend and backend services using multi-stage Docker builds and deployed workloads on Kubernetes environments.",
+      "Established CI/CD foundations for automated testing, build validation, and artifact publishing while enforcing code quality standards through ESLint, Prettier, and Husky.",
+    ],
+  },
+  {
+    title: "QuantumShop – Cloud-Native E-Commerce Platform with AI Shopping Assistant", date: "Dec 2023 – Sep 2024",
+    org: "Costco Wholesale Canada Ltd", orgLink: ["https://www.costco.ca/", "https://www.costco.ca/"], place: "Remote",
+    repo: ["github.com/cengiztansel/ai-quantumshop", "https://github.com/cengiztansel/ai-quantumshop"],
+    tech: "Python, FastAPI, NVIDIA NIM, LangGraph, LLM Function Calling, Spring Boot, REST APIs, Keycloak, JWT, PostgreSQL, RabbitMQ, Docker, Kubernetes",
+    bullets: [
+      "Built six Java 21 / Spring Boot services (users, products, basket, orders, API gateway, service discovery) with Spring Cloud Gateway and Eureka, deployed as independent Kubernetes workloads.",
+      "Implemented JWT authentication and role-based access control at the gateway (public catalog, ADMIN-only product management, BCrypt password hashing).",
+      "Modeled the order lifecycle as a validated state machine (CREATED → PAID → SHIPPED → DELIVERED, or CANCELLED) and consumed basket events from RabbitMQ.",
+      "Developed a React + TypeScript storefront (catalog, cart, checkout, order tracking, admin product management) served by Nginx with same-origin API proxying.",
+      "Added GitHub Actions CI and a 24-check end-to-end smoke test covering order rules and role permissions.",
+      "Built the AI shopping assistant (Python, FastAPI): a hosted LLM (NVIDIA NIM, OpenAI-compatible API) with read-only tool calling against the product service for live prices and stock, plus semantic search (RAG) on PostgreSQL pgvector with incremental hash-based indexing. Improved answer accuracy from 54% to 95% across a 42-question evaluation.",
+      "Created an evaluation harness running the real model against the real catalog and raised answer accuracy from 54% to 95% on a 42-run evaluation set.",
+      "Added Redis-backed chat history, per-user rate limiting, response caching, typed error mapping and 135 unit tests; deployed on Kubernetes (ConfigMaps, Secrets, probes, resource limits) and documented diagnosed operational issues in the README.",
+    ],
+  },
+  {
+    title: "Enterprise Knowledge Assistant (RAG)", date: "Dec 2022 – Jul 2023",
+    org: "Anduril Industries, Inc.", extra: "Defence technology", place: "Costa Mesa, CA USA", orgLink: ["https://www.anduril.com/", "https://www.anduril.com/"], remote: "Remote",
+    tech: "Python, FastAPI, OpenAI API, LangChain, PostgreSQL, pgvector, PyMuPDF, Docker, Pytest",
+    bullets: [
+      "Built an enterprise Retrieval-Augmented Generation (RAG) assistant that answers questions using internal company documentation.",
+      "Implemented document ingestion, chunking, embedding generation, and vector search pipelines using pgvector.",
+      "Generated source-grounded responses with document references to improve answer traceability and reduce hallucination risk.",
+      "Evaluated retrieval quality using representative test queries and iteratively refined chunking and retrieval strategies.",
+      "Developed scalable APIs for knowledge retrieval and conversational AI interactions.",
+    ],
+  },
+  {
+    title: "Intelligent Document Processing System", date: "Oct 2021 – May 2022",
+    org: "Berea College", place: "Berea, Kentucky-USA", orgLink: ["https://www.berea.edu/", "https://www.berea.edu/"], remote: "Remote",
+    tech: "Python, FastAPI, PyMuPDF, Pydantic, PostgreSQL, Docker, GitHub Actions, Pytest",
+    bullets: [
+      "Developed an AI-powered document processing platform that extracts structured data from College documents.",
+      "Automated document-to-JSON conversion workflows, significantly reducing manual data entry effort.",
+      "Implemented validation pipelines for mandatory fields, totals, dates, and business rules to improve extracted data quality before persistence.",
+      "Designed REST APIs for document ingestion, processing, and result retrieval.",
+      "Containerized the application with Docker and implemented automated testing and CI/CD workflows using GitHub Actions.",
+    ],
+  },
+  {
+    title: "Customer Churn Prediction Platform", date: "Apr 2020 – Sep 2020",
+    org: "AGE Solutions Information Technology Support Services", place: "Alexandria, VA 22310 USA", orgLink: ["https://www.age.solutions/", "https://www.age.solutions/"], remote: "Remote",
+    tech: "Python, Scikit-learn, Pandas, PostgreSQL, Flask, Docker, Pytest",
+    bullets: [
+      "Developed a machine learning solution to identify customers at risk of subscription cancellation.",
+      "Built data pipelines for customer behavior analysis and feature extraction.",
+      "Trained and evaluated classification models using historical customer activity data.",
+      "Exposed prediction services through REST APIs for integration with CRM platforms.",
+      "Implemented model evaluation dashboards and automated testing workflows.",
+    ],
+  },
+  {
+    title: "Machine Learning Recommendation Engine", date: "Jul 2019 – Jan 2020",
+    org: "PingWind Inc.", extra: "Information Technology Support Services", place: "Washington, DC USA", orgLink: ["https://www.pingwind.com/", "https://www.pingwind.com/"], remote: "Remote",
+    tech: "Python, Pandas, NumPy, Scikit-learn, PostgreSQL, FastAPI, Docker, Matplotlib, Pytest",
+    bullets: [
+      "Designed and implemented a recommendation engine for personalized product discovery in an e-commerce platform.",
+      "Built recommendation pipelines using customer browsing history, purchase behavior, product similarity, and user preferences.",
+      "Performed data preprocessing, feature engineering, model training, and evaluation using Scikit-learn.",
+      "Developed APIs for serving recommendations and integrating recommendation workflows into backend services.",
+      "Explored and evaluated multiple recommendation approaches to improve recommendation relevance.",
+    ],
+  },
+  {
+    title: "Inventory & Supply Chain Management Platform", date: "Jun 2018 – Feb 2019",
+    org: "American Dairy Queen Corporation", extra: "DQ® Restaurants", place: "Bloomington, MN 55437 – USA", orgLink: ["https://www.dairyqueen.com/", "https://www.dairyqueen.com/"], remote: "Remote",
+    tech: "Java, Spring Boot, REST APIs, PostgreSQL, Hibernate, Docker, JWT",
+    bullets: [
+      "Developed an inventory and supply chain management platform to support stock control, warehouse operations, procurement workflows, supplier management, and demand-based replenishment planning.",
+      "Implemented inventory tracking, stock movement monitoring, and automated reorder workflows to improve inventory visibility and reduce stock-out risks.",
+      "Designed procurement and purchase order management modules to streamline supplier coordination and purchasing processes.",
+      "Built real-time inventory reporting and analytics dashboards to support operational decision-making.",
+      "Developed secure REST APIs for inventory, supplier, procurement, and warehouse management processes.",
+      "Optimized database queries and business workflows to support high-volume inventory transactions and reporting operations.",
+    ],
+  },
+  {
+    title: "CRM Business Operations Platform", date: "Jun 2016 – May 2017",
+    org: "DreamSeat LLC", extra: "Commercial-grade Furnishings", place: "East Northport, New York", orgLink: ["https://www.dreamseat.com/", "https://www.dreamseat.com/"], remote: "Remote",
+    tech: "Java, Spring MVC, REST APIs, PostgreSQL, Hibernate, Bootstrap, jQuery",
+    bullets: [
+      "Developed a Customer Relationship Management (CRM) platform to centralize customer management, sales operations, project tracking, invoicing, and business reporting.",
+      "Implemented customer lifecycle management workflows, including lead tracking, account management, and customer communication history.",
+      "Built sales pipeline management features to monitor opportunities, track deal progress, and improve sales visibility.",
+      "Developed task and project management modules to support team collaboration, activity tracking, and operational planning.",
+      "Designed invoice generation and payment tracking functionalities to streamline billing and financial operations.",
+      "Created business analytics dashboards and KPI reporting capabilities to provide insights into sales performance, customer activity, and operational efficiency.",
+    ],
+  },
+  {
+    title: "Software (Information Systems) Engineer", sub: "Full-Time", date: "Jun 2008 – Sep 2012",
+    org: "Havelsan Teknoloji Radar A.Ş. (HTR) | Ankara–Defense Industry",
+    tech: "Java SE/EE, C, Linux, Multithreading, Concurrent Programming, Socket Programming, JMS, JAX-RS, JAX-WS, Service-Oriented Architecture (SOA), UML, PostgreSQL, MySQL, Software Design, System Integration, Real-Time Data Processing, Technical Documentation, SDLC",
+    bullets: [
+      "Developed software modules for the collection, processing, analysis, storage, and reporting of engineering and system test data used in defense industry projects for HTR and ASELSAN.",
+      "Implemented high-performance and thread-safe components responsible for handling large volumes of test and measurement data generated during system verification and validation activities.",
+      "Contributed to mission-critical information systems supporting engineering processes, technical documentation management, revision control, configuration management, and approval workflows.",
+      "Designed and implemented integration solutions between distributed enterprise systems using JAX-RS, JAX-WS, JMS messaging, and service-oriented architecture principles.",
+      "Participated in the full Software Development Life Cycle (SDLC), including requirements analysis, UML modeling, software design, implementation, testing, deployment, and technical documentation.",
+      "Developed software interfaces for hardware-software integration and communication with external subsystems using socket-based communication protocols and real-time data exchange mechanisms.",
+      "Collaborated with systems engineers, test engineers, and multidisciplinary project teams to ensure software compliance with defense industry quality, reliability, and performance requirements.",
+      "Performed performance tuning, debugging, and root-cause analysis activities for complex distributed systems operating in demanding engineering environments.",
+      "Supported verification and validation activities by developing test utilities, automation tools, and reporting solutions used throughout project acceptance processes.",
+    ],
+  },
+  {
+    title: "Supply Chain Planning Engineer", sub: "Full-Time", date: "Nov 1997 – Mar 2008",
+    org: "İzocam Ticaret ve Sanayii A.Ş. HQ (Koç Holding), Manufacturing | Dilovası | Kocaeli",
+    tech: "Manufacturing, Supply Chain Planning, MRP, MPS, Inventory Optimization, ERP Systems, Forecasting, Operations Analytics",
+    bullets: [
+      "Managed end-to-end supply chain planning processes for six manufacturing plants of Türkiye's leading insulation materials producer, supporting production continuity and inventory optimization.",
+      "Led demand forecasting, material requirements planning (MRP), master production scheduling (MPS), replenishment planning, and procurement coordination activities across multiple production facilities.",
+      "Performed production capacity planning, bottleneck analysis, material availability control, and inventory optimization initiatives to balance customer demand with operational constraints.",
+      "Monitored inventory performance through safety stock analysis, reorder point planning, inventory turnover tracking, excess inventory reduction, and obsolete stock management.",
+      "Coordinated closely with procurement, manufacturing, logistics, and supplier organizations to ensure on-time material availability and production execution.",
+      "Developed KPI tracking and plan-versus-actual analysis processes covering forecast accuracy, inventory performance, supplier delivery performance, production adherence, and operational efficiency.",
+      "Conducted financial and operational analysis to support strategic planning and decision-making related to production, inventory, and supply chain performance.",
+      "Utilized ERP and analytical tools including IFS ERP, IZOBIS ERP, Excel/VBA, SQL, LINDO, and Arena Simulation to support planning, optimization, reporting, and business process improvement initiatives.",
+      "Completed an MBA, an Information Technologies Certificate Program at Middle East Technical University (METU), and an M.Sc. in Information Systems while working full-time, ultimately transitioning into a software engineering career in 2008.",
+    ],
+  },
+];
+
+const education = [
+  ["PhD, Business Management – Gebze Institute of Technology (GYTE) (3.64/4.00)", "2007 – 2013"],
+  ["MSc, Information Systems – Middle East Technical University (METU) (3.20/4.00)", "2001 – 2004"],
+  ["MBA – Gebze Institute of Technology (GYTE) (3.14/4.00)", "1999 – 2002"],
+  ["Certificate, IT and Programming – METU Computer Engineering", "2000 – 2001"],
+  ["BSc, Physics (minor in Industrial Engineering) – METU", ""],
+];
+---
+
+<div class="bar">
+  <a class="bar-btn" href={pdf} download>Download CV (PDF) ↓</a>
+</div>
+
+<main class="sheet">
+  <header class="cv-head">
+    <h1>Cengiz Tansel Ertokatlı</h1>
+    <p class="role">Software Engineer | Java · Spring Boot · Kubernetes · AI Services</p>
+    <p class="contact">Türkiye | +90 535 770 27 60 | <a href="mailto:cengizertokatli@gmail.com">cengizertokatli@gmail.com</a></p>
+    <p class="contact">
+      <a href="https://github.com/cengiztansel">github.com/cengiztansel</a>{" | "}<a href="https://cengiztansel.github.io">cengiztansel.github.io</a>{" | "}<a href="https://www.linkedin.com/in/tansel-ertokatlı/">linkedin.com/in/tansel-ertokatlı</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>PROFESSIONAL SUMMARY</h2>
+    {summary.map((p) => <p class="summary">{p}</p>)}
+  </section>
+
+  <section>
+    <h2>TECHNICAL SKILLS</h2>
+    <dl class="skills">
+      {skills.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+    </dl>
+  </section>
+
+  <section>
+    <h2>PROFESSIONAL EXPERIENCE</h2>
+    {experience.map((x) => (
+      <article class="job">
+        <div class="job-head">
+          <h3>{x.title}{x.sub ? <span class="sub"> | {x.sub}</span> : null}</h3>
+          <span class="date">{x.date}</span>
+        </div>
+        <p class="org">
+          {x.org}
+          {x.extra ? <> | {x.extra}</> : null}
+          {x.place ? <> | {x.place}</> : null}
+          {x.orgLink ? <> | <a href={x.orgLink[1]}>{x.orgLink[0]}</a></> : null}
+          {x.remote ? <> {x.remote}</> : null}
+        </p>
+        {x.repo ? <p class="org"><a href={x.repo[1]}>{x.repo[0]}</a></p> : null}
+        <p class="tech">{x.tech}</p>
+        <ul>
+          {x.bullets.map((b) => <li>{b}</li>)}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section>
+    <h2>EDUCATION</h2>
+    <ul class="plain">
+      {education.map(([t, y]) => (
+        <li class="edu"><span>{t}</span><span class="date">{y}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>LANGUAGES</h2>
+    <ul class="plain">
+      <li>Turkish (native) | English (professional working proficiency)</li>
+    </ul>
+  </section>
+</main>
+
+<style is:global>
+  body { background: #e9ecf1; color: #1a1a1a; }
+</style>
+
+<style>
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: flex-end;
+    padding: 10px max(16px, calc((100% - 900px) / 2));
+    background: #15378f;
+  }
+  .bar-btn {
+    color: #fff; border: 1px solid #fff; border-radius: 6px;
+    padding: 7px 14px; font-size: 0.95rem; font-weight: 600;
+  }
+  .bar-btn:hover { background: rgba(255,255,255,.15); }
+
+  .sheet {
+    max-width: 900px; margin: 24px auto 48px; padding: 40px 48px;
+    background: #fff; color: #1a1a1a;
+    font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 0.95rem; line-height: 1.45;
+    box-shadow: 0 2px 14px rgba(0,0,0,.18);
+  }
+  .sheet a { color: #15378f; text-decoration: none; }
+  .sheet a:hover { text-decoration: underline; }
+
+  .cv-head { text-align: center; margin-bottom: 18px; }
+  .cv-head h1 { font-size: 2rem; font-weight: 700; color: #111; letter-spacing: 0; }
+  .role { font-size: 1.05rem; font-weight: 600; color: #15378f; margin-top: 2px; }
+  .contact { font-size: 0.88rem; color: #333; margin-top: 2px; }
+
+  h2 {
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.5px; color: #15378f;
+    border-bottom: 1.5px solid #15378f; padding-bottom: 2px; margin: 20px 0 8px;
+  }
+  .summary { margin-bottom: 6px; text-align: justify; }
+
+  .skills { display: grid; grid-template-columns: 150px 1fr; row-gap: 4px; column-gap: 12px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+
+  .job { margin-bottom: 16px; break-inside: avoid-page; }
+  .job-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .job-head h3 { font-size: 1rem; font-weight: 700; color: #111; }
+  .sub { font-weight: 400; }
+  .date { white-space: nowrap; font-weight: 600; font-size: 0.9rem; }
+  .org { font-weight: 600; font-size: 0.9rem; color: #222; margin-top: 1px; }
+  .tech { font-style: italic; font-size: 0.88rem; color: #444; margin: 2px 0 4px; }
+  .job ul { padding-left: 20px; }
+  .job li { margin-bottom: 3px; text-align: justify; }
+
+  .plain { list-style: none; }
+  .plain li { margin-bottom: 3px; }
+  .edu { display: flex; justify-content: space-between; gap: 16px; }
+
+  @media (max-width: 700px) {
+    .sheet { margin: 0; padding: 22px 16px; box-shadow: none; }
+    .skills { grid-template-columns: 1fr; }
+    .skills dt { margin-top: 6px; }
+    .job-head, .edu { flex-direction: column; gap: 0; }
+  }
+  @media print {
+    .bar { display: none; }
+    body { background: #fff; }
+    .sheet { box-shadow: none; margin: 0; padding: 0; }
+  }
+</style>
